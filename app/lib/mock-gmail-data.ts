@@ -1,0 +1,123 @@
+
+import { Email } from './types';
+
+// Mock Gmail data for demonstration
+export const mockEmails: Omit<Email, 'userId' | 'createdAt' | 'updatedAt'>[] = [
+  {
+    id: '1',
+    messageId: 'msg_001',
+    threadId: 'thread_001',
+    subject: 'Q3 Project Update - Action Required',
+    sender: 'sarah.johnson@acmecorp.com',
+    senderName: 'Sarah Johnson',
+    recipient: 'user@gmail.com',
+    snippet: 'Hi team, I wanted to provide an update on our Q3 project deliverables. We need to discuss the timeline adjustments...',
+    body: 'Hi team,\n\nI wanted to provide an update on our Q3 project deliverables. We need to discuss the timeline adjustments and resource allocation.\n\nKey points:\n- Budget review completed\n- Timeline needs adjustment\n- Additional resources required\n\nPlease review the attached documents and let me know your thoughts.\n\nBest regards,\nSarah',
+    htmlBody: '<p>Hi team,</p><p>I wanted to provide an update on our Q3 project deliverables...</p>',
+    date: new Date('2024-12-15T10:30:00Z'),
+    hasAttachments: true,
+    attachments: [{ name: 'Q3_Budget_Review.pdf', size: '2.3MB' }],
+    labels: ['Work', 'Important'],
+    isRead: false,
+    isImportant: true
+  },
+  {
+    id: '2',
+    messageId: 'msg_002',
+    threadId: 'thread_002',
+    subject: 'Meeting Recap: Marketing Strategy',
+    sender: 'mike.chen@marketingpro.com',
+    senderName: 'Mike Chen',
+    recipient: 'user@gmail.com',
+    snippet: 'Thanks for joining the marketing strategy meeting today. Here are the key takeaways and action items...',
+    body: 'Thanks for joining the marketing strategy meeting today.\n\nKey takeaways:\n- Launch campaign in January\n- Target audience refined\n- Budget approved: $50K\n\nAction items:\n- Create content calendar (Due: Dec 20)\n- Design mockups (Due: Dec 22)\n- Setup tracking systems (Due: Dec 25)\n\nLet me know if you have any questions.\n\nBest,\nMike',
+    htmlBody: '<p>Thanks for joining the marketing strategy meeting today.</p>',
+    date: new Date('2024-12-14T15:45:00Z'),
+    hasAttachments: false,
+    attachments: null,
+    labels: ['Work', 'Marketing'],
+    isRead: true,
+    isImportant: false
+  },
+  {
+    id: '3',
+    messageId: 'msg_003',
+    threadId: 'thread_003',
+    subject: 'Invoice #INV-2024-001 - Payment Due',
+    sender: 'billing@cloudservices.com',
+    senderName: 'Cloud Services Billing',
+    recipient: 'user@gmail.com',
+    snippet: 'Your monthly subscription invoice is ready. Please review and make payment by December 31st...',
+    body: 'Dear Valued Customer,\n\nYour monthly subscription invoice is ready.\n\nInvoice Details:\n- Invoice #: INV-2024-001\n- Amount: $299.99\n- Due Date: December 31, 2024\n- Service: Cloud Hosting Pro\n\nPlease make payment by the due date to avoid service interruption.\n\nThank you for your business!\n\nCloud Services Team',
+    htmlBody: '<div>Dear Valued Customer,<p>Your monthly subscription invoice is ready.</p></div>',
+    date: new Date('2024-12-13T09:15:00Z'),
+    hasAttachments: true,
+    attachments: [{ name: 'Invoice_INV-2024-001.pdf', size: '156KB' }],
+    labels: ['Bills', 'Important'],
+    isRead: false,
+    isImportant: true
+  },
+  {
+    id: '4',
+    messageId: 'msg_004',
+    threadId: 'thread_004',
+    subject: 'Team Building Event - December 20th',
+    sender: 'hr@company.com',
+    senderName: 'HR Team',
+    recipient: 'user@gmail.com',
+    snippet: 'Join us for our annual team building event! Food, games, and prizes await...',
+    body: 'Hi Everyone!\n\nJoin us for our annual team building event on December 20th!\n\nEvent Details:\n- Date: December 20, 2024\n- Time: 2:00 PM - 6:00 PM\n- Location: Central Park Pavilion\n- Activities: Games, BBQ, Awards Ceremony\n\nPlease RSVP by December 18th.\n\nLooking forward to seeing you all there!\n\nHR Team',
+    htmlBody: '<div><h2>Team Building Event</h2><p>Join us for our annual team building event!</p></div>',
+    date: new Date('2024-12-12T11:20:00Z'),
+    hasAttachments: false,
+    attachments: null,
+    labels: ['Social', 'Events'],
+    isRead: true,
+    isImportant: false
+  },
+  {
+    id: '5',
+    messageId: 'msg_005',
+    threadId: 'thread_005',
+    subject: 'Security Alert: New Login Detected',
+    sender: 'security@gmail.com',
+    senderName: 'Gmail Security',
+    recipient: 'user@gmail.com',
+    snippet: 'We detected a new sign-in to your account from a new device. If this was you, you can ignore this message...',
+    body: 'Hi,\n\nWe detected a new sign-in to your Gmail account.\n\nDevice: Chrome on Windows\nLocation: New York, NY, USA\nTime: December 11, 2024 at 8:45 PM EST\n\nIf this was you, you can ignore this message. If not, please secure your account immediately.\n\nStay safe,\nGmail Security Team',
+    htmlBody: '<div class="security-alert"><h3>Security Alert</h3><p>We detected a new sign-in to your account.</p></div>',
+    date: new Date('2024-12-11T20:45:00Z'),
+    hasAttachments: false,
+    attachments: null,
+    labels: ['Security', 'Important'],
+    isRead: true,
+    isImportant: true
+  },
+  {
+    id: '6',
+    messageId: 'msg_006',
+    threadId: 'thread_006',
+    subject: 'Weekly Newsletter - Tech Trends',
+    sender: 'newsletter@techtrends.com',
+    senderName: 'Tech Trends Weekly',
+    recipient: 'user@gmail.com',
+    snippet: 'This week in tech: AI advancements, new frameworks, and industry insights...',
+    body: 'This Week in Tech\n\n🚀 AI Advancements:\n- New GPT models released\n- AI coding assistants improving\n- Machine learning in healthcare\n\n💻 Development Updates:\n- React 19 features preview\n- New JavaScript frameworks\n- Cloud computing trends\n\n📊 Industry Insights:\n- Remote work statistics\n- Startup funding trends\n- Tech job market analysis\n\nRead more at techtrends.com\n\nBest regards,\nTech Trends Team',
+    htmlBody: '<div class="newsletter"><h2>This Week in Tech</h2><p>AI advancements, new frameworks, and more...</p></div>',
+    date: new Date('2024-12-10T08:00:00Z'),
+    hasAttachments: false,
+    attachments: null,
+    labels: ['Newsletter', 'Tech'],
+    isRead: false,
+    isImportant: false
+  }
+];
+
+export const mockUser = {
+  id: 'user_001',
+  email: 'user@gmail.com',
+  name: 'John Doe',
+  gmailConnected: false,
+  createdAt: new Date(),
+  updatedAt: new Date()
+};

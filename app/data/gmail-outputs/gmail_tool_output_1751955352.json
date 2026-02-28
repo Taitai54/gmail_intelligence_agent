@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "results": [
+    {
+      "message_id": "<17OMtiwurwkQ9n7qV9uEiw@notifications.google.com>",
+      "thread_id": "197e8acd40f0036b",
+      "subject": "Security alert",
+      "from": "Google <no-reply@accounts.google.com>",
+      "to": "msego54@gmail.com",
+      "cc": "",
+      "date": "Tue, 08 Jul 2025 06:15:28 GMT",
+      "snippet": "You allowed Abacus.AI access to some of your Google Account data msego54@gmail.com If you didn&#39;t allow Abacus.AI access to some of your Google Account data, someone else may be trying to access"
+    },
+    {
+      "message_id": "<62e229cb-8bd1fd42-1751955102-215469764768335-2615356@outbound.intercom.mem0.io>",
+      "thread_id": "197e8a9638499d37",
+      "subject": "Thanks for joining Mem0! Need any help with the setup?",
+      "from": "Mem0 <taranjeet@mem0.io>",
+      "to": "msego54@gmail.com",
+      "cc": "",
+      "date": "Tue, 08 Jul 2025 06:11:42 +0000",
+      "snippet": "Hi there, I&#39;m TJ, the founder of Mem0, and I&#39;d like to personally welcome you. Mem0 is a fast memory layer to help you build LLM apps with better context and personalization. You can get"
+    },
+    {
+      "message_id": "",
+      "thread_id": "197e899fffa81acc",
+      "subject": "Airtable workspace switched to the Free plan",
+      "from": "Airtable <noreply@airtable.com>",
+      "to": "msego54@gmail.com",
+      "cc": "",
+      "date": "Tue, 08 Jul 2025 05:54:55 +0000",
+      "snippet": "The My First Workspace workspace has been switched to the Free plan. You can see an overview of your plan here. Best, The Airtable Team Use Airtable to centralize work across your team, automate tasks,"
+    },
+    {
+      "message_id": "<64.B1.52303.95FAC686@i-004ec8db5af163ef3.mta1vrest.sd.prd.sparkpost>",
+      "thread_id": "197e88d041eaf5b1",
+      "subject": "Welcome to Raindrop.io",
+      "from": "\"Raindrop.io\" <info@raindrop.io>",
+      "to": "msego54 <msego54@gmail.com>",
+      "cc": "",
+      "date": "Tue, 08 Jul 2025 05:40:41 +0000",
+      "snippet": "Start collecting Hey msego54. Welcome to Raindrop.io \u2014 all in one bookmark manager. We&#39;ve prepared some tips and tricks on how you can make the most out of it. Learn more Next Steps 1 Import"
+    },
+    {
+      "message_id": "<1751950780596.12e7766c-07b4-4f2c-8752-c30ccc252269@bf57x.hubspotemail.net>",
+      "thread_id": "197e867695b16249",
+      "subject": "Notes to Inspire",
+      "from": "Simon Sinek <inspireme@simonsinek.com>",
+      "to": "msego54@gmail.com",
+      "cc": "",
+      "date": "Tue, 8 Jul 2025 00:59:40 -0400",
+      "snippet": "a bit of inspiration in your inbox every weekday NTI.v2022.05a_06e Experts may have vast knowledge but that doesn&#39;t mean they are wise. The Optimism Company, 14622 Ventura Blvd. Suite 102, PMB 2190"
+    }
+  ],
+  "count": 5,
+  "next_page_token": "06288175113380061113",
+  "current_result_count": 5
+}

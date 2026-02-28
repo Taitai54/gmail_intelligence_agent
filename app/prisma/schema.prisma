@@ -1,0 +1,118 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String        @id @default(cuid())
+  email           String        @unique
+  name            String?
+  gmailConnected  Boolean       @default(false)
+  accessToken     String?
+  refreshToken    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  emails          Email[]
+  searches        SearchQuery[]
+  analyses        Analysis[]
+  
+  @@map("users")
+}
+
+model Email {
+  id          String     @id @default(cuid())
+  messageId   String     @unique
+  userId      String
+  threadId    String?
+  subject     String
+  sender      String
+  senderName  String?
+  recipient   String
+  snippet     String
+  body        String?
+  htmlBody    String?
+  date        DateTime
+  hasAttachments Boolean @default(false)
+  attachments    Json?
+  labels      String[]
+  isRead      Boolean    @default(false)
+  isImportant Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analyses    Analysis[]
+  
+  @@map("emails")
+  @@index([userId, date])
+  @@index([userId, sender])
+  @@index([subject])
+}
+
+model SearchQuery {
+  id          String   @id @default(cuid())
+  userId      String
+  query       String
+  filters     Json?
+  results     Json?
+  resultCount Int      @default(0)
+  executedAt  DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("search_queries")
+}
+
+model Analysis {
+  id          String       @id @default(cuid())
+  userId      String
+  emailIds    String[]
+  type        AnalysisType
+  query       String?
+  result      Json
+  createdAt   DateTime     @default(now())
+  
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emails      Email[]
+  
+  @@map("analyses")
+}
+
+enum AnalysisType {
+  SUMMARY
+  ACTION_ITEMS
+  SENTIMENT
+  TOPICS
+  CUSTOM_QUERY
+}
+
+model PdfGeneration {
+  id          String      @id @default(cuid())
+  userId      String
+  emailIds    String[]
+  type        PdfType
+  filename    String
+  filePath    String?
+  status      PdfStatus   @default(PENDING)
+  createdAt   DateTime    @default(now())
+  completedAt DateTime?
+  
+  @@map("pdf_generations")
+}
+
+enum PdfType {
+  ORIGINAL_FORMAT
+  SUMMARY_FORMAT
+}
+
+enum PdfStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
